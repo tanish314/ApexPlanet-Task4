@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Product Details</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Product Details</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="products.html">Back to Products</a>
+    </nav>
+  </header>
+
+  <main class="product-detail-page">
+    <div id="productDetail" class="product-detail"></div>
+  </main>
+
+  <script src="product-data.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const id = parseInt(params.get("id"));
+    const product = products.find(p => p.id === id);
+
+    const container = document.getElementById("productDetail");
+
+    if (product) {
+      container.innerHTML = `
+        <img src="${product.image}" alt="${product.name}" />
+        <div>
+          <h2>${product.name}</h2>
+          <p><strong>Category:</strong> ${product.category}</p>
+          <p><strong>Price:</strong>  ${product.price}/-</p>
+          <p><strong>Rating:</strong> ${product.rating} ⭐</p>
+          <p>${product.description}</p>
+        </div>
+      `;
+    } else {
+      container.innerHTML = `<p>Product not found.</p>`;
+    }
+  </script>
+</body>
+</html>
